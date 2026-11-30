@@ -12,6 +12,7 @@
 <AnchorPane
     xmlns="http://javafx.com/javafx/21"
     xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.NavigationController"
     stylesheets="@../styles.css"
     styleClass="app-page, large-ui, bg-canvas"
     prefWidth="1920.0" prefHeight="1080.0"
@@ -37,6 +38,7 @@
                 <Label styleClass="caption, inverse" text="HERE FOR EACH OTHER" layoutX="90.0" layoutY="88.0" />
                 <Button
                     fx:id="overviewButton"
+                    onAction="#showOverview"
                     styleClass="nav-button"
                     text="Overview"
                     layoutX="39.0" layoutY="163.0"
@@ -49,6 +51,7 @@
                     mouseTransparent="true" />
                 <Button
                     fx:id="reliefRequestsButton"
+                    onAction="#showReliefRequests"
                     styleClass="nav-button"
                     text="Relief Requests"
                     layoutX="39.0" layoutY="248.0"
@@ -81,6 +84,7 @@
                     arcWidth="12.0" arcHeight="12.0" />
                 <Button
                     fx:id="findShelterButton"
+                    onAction="#showFindShelter"
                     styleClass="nav-button"
                     text="Find Shelter"
                     layoutX="39.0" layoutY="333.0"
@@ -103,6 +107,7 @@
                     mouseTransparent="true" />
                 <Button
                     fx:id="stormUpdatesButton"
+                    onAction="#showStormUpdates"
                     styleClass="nav-button"
                     text="Storm Updates"
                     layoutX="39.0" layoutY="418.0"

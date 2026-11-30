@@ -1,5 +1,5 @@
 package com.controllers;
 
-public class CreateRequestController {
+public class CreateRequestController extends NavigationController {
     
 }

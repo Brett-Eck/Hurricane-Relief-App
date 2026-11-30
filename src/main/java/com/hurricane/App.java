@@ -29,7 +29,7 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        Parent view = loadFXML("storm-updates");
+        Parent view = loadFXML("overview");
         viewport = new ScrollPane();
         viewport.setFitToWidth(true);
         viewport.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);

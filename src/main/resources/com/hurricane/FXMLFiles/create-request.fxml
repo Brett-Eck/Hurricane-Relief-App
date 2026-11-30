@@ -13,6 +13,7 @@
 <AnchorPane
     xmlns="http://javafx.com/javafx/26"
     xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.CreateRequestController"
     stylesheets="@../styles.css"
     styleClass="app-page"
     prefWidth="1144" prefHeight="1048"
@@ -42,6 +43,7 @@
         <Rectangle styleClass="bg-line" x="24" y="152" width="1.5" height="24" />
         <Button
             fx:id="navOverview"
+            onAction="#showOverview"
             styleClass="nav-button"
             text="    Overview"
             layoutX="25" layoutY="101"
@@ -52,11 +54,12 @@
             focusTraversable="false"
             mnemonicParsing="false" />
         <SVGPath
-            styleClass="icon, stroke-light"
+            styleClass="icon, stroke-light" mouseTransparent="true"
             content="M3 11 L12 3 L21 11 L21 21 L14 21 L14 15 L10 15 L10 21 L3 21 Z"
             layoutX="34" layoutY="106" />
         <Button
             fx:id="navReliefRequests"
+            onAction="#showReliefRequests"
             styleClass="nav-button"
             text="    Relief Requests"
             layoutX="25" layoutY="149"
@@ -67,11 +70,12 @@
             focusTraversable="false"
             mnemonicParsing="false" />
         <SVGPath
-            styleClass="icon, stroke-light"
+            styleClass="icon, stroke-light" mouseTransparent="true"
             content="M7 4 L4 4 L4 23 L20 23 L20 4 L17 4 M9 2 L15 2 L15 7 L9 7 Z M8 12 L16 12 M8 16 L15 16"
             layoutX="34" layoutY="154" />
         <Button
             fx:id="navFindShelter"
+            onAction="#showFindShelter"
             styleClass="nav-button"
             text="    Find Shelter"
             layoutX="25" layoutY="197"
@@ -82,11 +86,12 @@
             focusTraversable="false"
             mnemonicParsing="false" />
         <SVGPath
-            styleClass="icon, stroke-light"
+            styleClass="icon, stroke-light" mouseTransparent="true"
             content="M12 22 C17 17 21 12 21 8 A9 9 0 1 0 3 8 C3 12 7 17 12 22 Z M12 4 A4 4 0 1 1 12 12 A4 4 0 1 1 12 4 Z"
             layoutX="34" layoutY="202" />
         <Button
             fx:id="navStormUpdates"
+            onAction="#showStormUpdates"
             styleClass="nav-button"
             text="    Storm Updates"
             layoutX="25" layoutY="245"
@@ -97,7 +102,7 @@
             focusTraversable="false"
             mnemonicParsing="false" />
         <SVGPath
-            styleClass="icon, stroke-light"
+            styleClass="icon, stroke-light" mouseTransparent="true"
             content="M6 18 C2 18 1 15 2 12 C3 9 5 8 8 8 C8 3 13 2 16 5 C19 4 22 7 22 10 C26 13 23 18 20 18 Z M8 21 L8 24 M14 21 L14 24 M20 21 L20 24"
             layoutX="34" layoutY="250" />
         <SVGPath
@@ -117,6 +122,7 @@
             mnemonicParsing="false" />
         <Button
             fx:id="backToRequestsButton"
+            onAction="#showReliefRequests"
             styleClass="link-button"
             text="← Back to relief requests"
             layoutX="271" layoutY="97"

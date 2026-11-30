@@ -1,5 +1,5 @@
 package com.controllers;
 
-public class OverviewController {
+public class OverviewController extends NavigationController {
     
 }

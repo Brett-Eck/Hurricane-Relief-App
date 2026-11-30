@@ -1,5 +1,5 @@
 package com.controllers;
 
-public class StormUpdates {
+public class StormUpdates extends NavigationController {
     
 }

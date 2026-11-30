@@ -1,5 +1,5 @@
 package com.controllers;
 
-public class ReliefRequestController {
+public class ReliefRequestController extends NavigationController {
     
 }
