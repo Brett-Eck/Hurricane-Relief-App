@@ -59,6 +59,27 @@ public class UserList {
     }
 
     /**
+     * Finds a user using their email address and password.
+     *
+     * @param email the email address to check
+     * @param password the password to check
+     * @return the matching user, or null if not found
+     */
+    public User getUserByEmail(String email, String password) {
+        if (email == null || password == null) {
+            return null;
+        }
+        for (User user : users) {
+            if (user.getEmail() != null
+                    && user.getEmail().equalsIgnoreCase(email.trim())
+                    && user.getPassword().equals(password)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Creates a new user and adds them to the list.
      *
      * @param firstName the user's first name
@@ -121,5 +142,9 @@ public class UserList {
     public boolean saveUser(){
         dataWriter.saveUsers();
         return true;
+    }
+
+    public boolean saveUser(User user) {
+        return dataWriter.saveUser(user);
     }
 }

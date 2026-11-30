@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
@@ -23,6 +24,7 @@
 <GridPane
     xmlns="http://javafx.com/javafx/21"
     xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.SignupController"
     stylesheets="@../styles.css"
     styleClass="app-page, large-ui"
     prefWidth="1920.0" prefHeight="1080.0"
@@ -116,7 +118,7 @@
         <!-- RIGHT: signup form -->
         <StackPane styleClass="bg-canvas" GridPane.columnIndex="1" GridPane.rowIndex="0">
             <children>
-                <Hyperlink fx:id="backHomeLink" text="← Back to Home" StackPane.alignment="TOP_LEFT">
+                <Hyperlink fx:id="backHomeLink" text="← Back to Home" onAction="#goHome" StackPane.alignment="TOP_LEFT">
                     <StackPane.margin>
                         <Insets top="24" left="22"/>
                     </StackPane.margin>
@@ -146,7 +148,20 @@
                         </VBox>
                         <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
                             <VBox.margin>
-                                <Insets top="25.0" />
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <Label styleClass="field-label" text="Username" />
+                                <TextField
+                                    fx:id="usernameField"
+                                    styleClass="bg-white"
+                                    promptText="Choose a username"
+                                    prefHeight="48" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
+                            <VBox.margin>
+                                <Insets top="12.0" />
                             </VBox.margin>
                             <children>
                                 <Label styleClass="field-label" text="Email address" />
@@ -159,7 +174,33 @@
                         </VBox>
                         <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
                             <VBox.margin>
-                                <Insets top="25.0" />
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <Label styleClass="field-label" text="Birth date" />
+                                <DatePicker
+                                    fx:id="birthDatePicker"
+                                    promptText="Select your birth date"
+                                    prefHeight="48"
+                                    maxWidth="Infinity" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
+                            <VBox.margin>
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <Label styleClass="field-label" text="ZIP code" />
+                                <TextField
+                                    fx:id="zipCodeField"
+                                    styleClass="bg-white"
+                                    promptText="ZIP code"
+                                    prefHeight="48" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
+                            <VBox.margin>
+                                <Insets top="12.0" />
                             </VBox.margin>
                             <children>
                                 <Label styleClass="field-label" text="Password" />
@@ -170,6 +211,12 @@
                                     prefHeight="48" />
                             </children>
                         </VBox>
+                        <Label
+                            fx:id="signupMessage"
+                            styleClass="text-warning"
+                            wrapText="true"
+                            visible="false"
+                            managed="false" />
                         <HBox prefWidth="320.0" maxWidth="320.0" alignment="CENTER_LEFT" spacing="52.0">
                             <VBox.margin>
                                 <Insets bottom="28.0" top="28.0" />
@@ -183,6 +230,7 @@
                             fx:id="createAccountButton"
                             styleClass="inverse"
                             text="Create account →"
+                            onAction="#createAccount"
                             prefWidth="320.0" prefHeight="49.0"
                             maxWidth="320.0" />
                         <HBox prefWidth="320.0" maxWidth="320.0" alignment="CENTER" spacing="4.0">
@@ -191,7 +239,7 @@
                             </VBox.margin>
                             <children>
                                 <Label text="Already have an account?" />
-                                <Hyperlink fx:id="loginLink" text="Log in" />
+                                <Hyperlink fx:id="loginLink" text="Log in" onAction="#goToLogin" />
                             </children>
                         </HBox>
                         <Line styleClass="icon, stroke-light" startX="0.0" startY="0.0" endX="320.0" endY="0.0">
