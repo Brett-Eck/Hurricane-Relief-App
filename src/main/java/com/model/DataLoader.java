@@ -31,7 +31,7 @@ public class DataLoader extends DataConstants{
  * @return the file location
  */
 private static File getJsonFile(String fileName) {
-    return new File("json/" + fileName);
+    return DataConstants.resolveJsonFile(fileName);
 }    
      
 /**

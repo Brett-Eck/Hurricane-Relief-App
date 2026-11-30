@@ -29,9 +29,21 @@ public class UserSystem {
         return currentUser;
     }
 
+    /**
+     * Logs in a user with their email address and password.
+     *
+     * @param email the user's email address
+     * @param password the user's password
+     * @return the user if found, or null if not
+     */
+    public User loginWithEmail(String email, String password) {
+        currentUser = userList.getUserByEmail(email, password);
+        return currentUser;
+    }
+
     public static UserSystem getInstance() {
         if (userSystem == null){
-            return new UserSystem();
+            userSystem = new UserSystem();
         }
         return userSystem;
     }
@@ -66,8 +78,20 @@ public class UserSystem {
      */
     public User signup(String firstName, String lastName, LocalDate birthDate,
             String userName, String password, String email, Location location) {
+        boolean accountExists = userList.getUsers().stream().anyMatch(user ->
+                (user.getUsername() != null && user.getUsername().equalsIgnoreCase(userName))
+                || (user.getEmail() != null && user.getEmail().equalsIgnoreCase(email)));
+        if (accountExists) {
+            return null;
+        }
+
         userList.addUser(firstName, lastName, birthDate, userName, password, email, location);
-        return userList.getUser(userName, password);
+        User user = userList.getUser(userName, password);
+        if (!userList.saveUser(user)) {
+            userList.getUsers().remove(user);
+            return null;
+        }
+        return user;
     }
 
     /**
