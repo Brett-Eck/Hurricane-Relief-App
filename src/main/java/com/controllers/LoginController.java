@@ -1,17 +1,15 @@
 package com.controllers;
 
 import java.io.IOException;
+
 import com.hurricane.App;
+import com.model.User;
 import com.model.UserSystem;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import com.model.User;
-import com.model.UserSystem;
-import com.hurricane.App;
 
 public class LoginController {
     @FXML
@@ -29,13 +27,16 @@ public class LoginController {
         String password = passwordField.getText();
 
         if (email.isEmpty() || password.isEmpty()) {
-            showLoginMessage("Enter your email address and password.");
+            showLoginMessage("Enter your email or username and password.");
             return;
         }
 
-        User user = UserSystem.getInstance().loginWithEmail(email, password);
+        UserSystem userSystem = UserSystem.getInstance();
+        User user = email.contains("@")
+                ? userSystem.loginWithEmail(email, password)
+                : userSystem.login(email, password);
         if (user == null) {
-            showLoginMessage("Email or password is incorrect.");
+            showLoginMessage("Email, username, or password is incorrect.");
             return;
         }
 
