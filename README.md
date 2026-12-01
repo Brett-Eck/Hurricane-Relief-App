@@ -93,7 +93,7 @@ The optional, separate `LocationApp/` project is not part of the root Maven buil
 
 ## Prototype
 
-[Prototype](https://www.figma.com/site/9aZHn8PBG2RD942gWfUsoX/Hurricane-Relief?node-id=0-1&p=f&t=WGsmUa2f1KJLT7hM-0) //will do once we get one
+[Prototype](https://www.figma.com/site/9aZHn8PBG2RD942gWfUsoX/Hurricane-Relief?node-id=0-1&p=f&t=WGsmUa2f1KJLT7hM-0) 
 
 ## Our Team
 
