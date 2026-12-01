@@ -9,5 +9,6 @@ public enum Certification {
     AED,
     PFA,
     CERT,
-    NRP
+    NRP,
+    VETERINARY
 }

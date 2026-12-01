@@ -127,3 +127,18 @@
 }
 .page-padding { -fx-padding: 16; }
 .section-padding { -fx-padding: 12 16; }
+
+/* Application chrome is shared, remains unscaled, and stays outside page scrolling. */
+.app-navigation .nav-button {
+    -fx-padding: 12 10;
+    -fx-min-height: 46;
+    -fx-font-size: 0.9em;
+}
+.app-navigation .nav-button:active {
+    -fx-background-color: -app-primary;
+    -fx-font-weight: bold;
+}
+.app-header {
+    -fx-border-color: transparent transparent -app-line transparent;
+    -fx-border-width: 0 0 1 0;
+}

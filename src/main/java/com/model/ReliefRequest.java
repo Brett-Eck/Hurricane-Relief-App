@@ -21,6 +21,15 @@ public class ReliefRequest {
     private UUID id;
     private Location location;
     private boolean isAccepted;
+    private String assignedVolunteerUsername;
+
+    public String getAssignedVolunteerUsername() {
+        return assignedVolunteerUsername;
+    }
+
+    public void setAssignedVolunteerUsername(String username) {
+        assignedVolunteerUsername = username;
+    }
 
     /**
      * Creates a relief request with the provided information.

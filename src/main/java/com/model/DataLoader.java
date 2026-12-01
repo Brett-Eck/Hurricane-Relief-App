@@ -78,6 +78,17 @@ public ArrayList<User> getUsers() {
                 Volunteer volunteer = new Volunteer(firstName, lastName, birthDate,
                         email, password, userName, location);
 
+                JSONArray toolsJSON = (JSONArray) personJSON.get("tools");
+                if (toolsJSON != null) {
+                    for (Object tool : toolsJSON) volunteer.addTool(Tools.valueOf((String) tool));
+                }
+                JSONArray certificationsJSON = (JSONArray) personJSON.get("certifications");
+                if (certificationsJSON != null) {
+                    for (Object certification : certificationsJSON) {
+                        volunteer.addCertification(Certification.valueOf((String) certification));
+                    }
+                }
+
                 JSONArray vehiclesJSON = (JSONArray) personJSON.get("vehicles");
 
                 if (vehiclesJSON != null) {
@@ -206,7 +217,11 @@ public ArrayList<User> getUsers() {
                 }
                 
 
-                reliefRequests.add(new ReliefRequest(username, victims, hazards, photo, assistanceTypes, status, description, phoneNumber, id, location));
+                ReliefRequest request = new ReliefRequest(username, victims, hazards, photo, assistanceTypes,
+                        status, description, phoneNumber, id, location);
+                request.setAccepted(Boolean.TRUE.equals(requestJSON.get("accepted")));
+                request.setAssignedVolunteerUsername((String) requestJSON.get("assignedVolunteerUsername"));
+                reliefRequests.add(request);
             }
  
         } catch (ParseException | RuntimeException e) {

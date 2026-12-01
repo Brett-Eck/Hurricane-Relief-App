@@ -25,13 +25,22 @@ public class UserSystem {
      * @return the user if found, or null if not
      */
     public User login(String userName, String password) {
-        currentUser = userList.getUser(userName, password);
+        currentUser = null;
+        if (userName == null || userName.isBlank() || password == null) return null;
+        for (User user : userList.getUsers()) {
+            if ((java.util.Objects.equals(user.getUsername(), userName)
+                    || java.util.Objects.equals(user.getEmail(), userName))
+                    && password != null && password.equals(user.getPassword())) {
+                currentUser = user;
+                break;
+            }
+        }
         return currentUser;
     }
 
     public static UserSystem getInstance() {
         if (userSystem == null){
-            return new UserSystem();
+            userSystem = new UserSystem();
         }
         return userSystem;
     }
@@ -253,6 +262,26 @@ public class UserSystem {
      */
     public User getCurrentUser() {
         return currentUser;
+    }
+
+    /** Only signed-in volunteers may read recommendations or accept work. */
+    public java.util.List<ReliefRequest> getVolunteerRecommendations() throws java.io.IOException {
+        return new VolunteerRequestService().recommend(currentUser);
+    }
+
+    public java.util.List<ReliefRequest> getAcceptedVolunteerRequests() throws java.io.IOException {
+        return new VolunteerRequestService().accepted(currentUser);
+    }
+
+    public ReliefRequest acceptVolunteerRequest(UUID requestId) throws java.io.IOException {
+        ReliefRequest accepted = new VolunteerRequestService().accept(currentUser, requestId);
+        ReliefRequest cached = reliefRequestList.getActiveReliefRequestById(requestId.toString());
+        if (cached != null) {
+            cached.setAccepted(true);
+            cached.setStatus(Status.IN_PROGRESS);
+            cached.setAssignedVolunteerUsername(accepted.getAssignedVolunteerUsername());
+        }
+        return accepted;
     }
 
     /**

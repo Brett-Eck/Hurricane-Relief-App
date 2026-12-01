@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.VolunteerRequestCardController"
+      styleClass="card, page-padding" spacing="10" fillWidth="true">
+    <children>
+        <Label fx:id="rankLabel" styleClass="eyebrow" wrapText="true" maxWidth="Infinity" />
+        <Label fx:id="descriptionLabel" styleClass="heading" wrapText="true" maxWidth="Infinity" />
+        <Label fx:id="assistanceLabel" styleClass="strong, text-primary" wrapText="true" maxWidth="Infinity" />
+        <Label fx:id="locationLabel" wrapText="true" maxWidth="Infinity" />
+        <Label fx:id="matchLabel" styleClass="text-teal" wrapText="true" maxWidth="Infinity" />
+        <Label fx:id="detailsLabel" styleClass="caption, muted" wrapText="true" maxWidth="Infinity" />
+        <Button fx:id="acceptButton" text="Accept request →" accessibleText="Accept this recommended relief request" />
+    </children>
+</VBox>

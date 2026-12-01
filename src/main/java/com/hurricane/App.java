@@ -5,7 +5,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
+import com.controllers.AppShellController;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -20,6 +23,8 @@ public class App extends Application {
 
     private static Scene scene;
     private static ScrollPane viewport;
+    private static Parent shell;
+    private static AppShellController shellController;
 
     /**
      * Starts the application with a view sized to the available screen space.
@@ -29,17 +34,12 @@ public class App extends Application {
      */
     @Override
     public void start(Stage stage) throws IOException {
-        Parent view = loadFXML("overview");
-        viewport = new ScrollPane();
-        viewport.setFitToWidth(true);
-        viewport.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        viewport.getStyleClass().add("app-page");
-        installView(view);
+        setRoot("overview");
 
         Rectangle2D available = Screen.getPrimary().getVisualBounds();
-        double width = Math.min(view.prefWidth(-1), available.getWidth());
-        double height = Math.min(view.prefHeight(width), available.getHeight());
-        scene = new Scene(viewport, width, height);
+        double width = Math.min(shell.prefWidth(-1), available.getWidth());
+        double height = Math.min(shell.prefHeight(width), available.getHeight());
+        scene = new Scene(shell, width, height);
         scene.getStylesheets().add(App.class.getResource("styles.css").toExternalForm());
         stage.setTitle("Hurricane Relief");
         stage.setMinWidth(Math.min(960, width));
@@ -59,19 +59,30 @@ public class App extends Application {
      * @throws IOException if the file cannot be loaded
      */
     public static void setRoot(String fxml) throws IOException {
-        installView(loadFXML(fxml));
+        if ("volunteer-requests".equals(fxml)
+                && !(com.model.UserSystem.getInstance().getCurrentUser() instanceof com.model.Volunteer)) {
+            fxml = com.model.UserSystem.getInstance().getCurrentUser() == null ? "login" : "overview";
+        }
+        Parent view = loadFXML(fxml);
+        if (shell == null) {
+            FXMLLoader loader = createLoader("app-shell");
+            shell = loader.load();
+            shellController = loader.getController();
+            viewport = shellController.getPageViewport();
+        }
+        installView(view);
+        shellController.updatePage(fxml);
         viewport.setVvalue(0);
     }
 
     private static void installView(Parent view) {
-        if (view instanceof GridPane grid) {
-            // Responsive columns can resize without shrinking their text or controls.
-            grid.setMinSize(0, 0);
-            viewport.setFitToHeight(true);
-            viewport.setContent(grid);
-        } else {
+        if (view instanceof AnchorPane) {
             viewport.setFitToHeight(false);
             viewport.setContent(new ScaledView(view));
+        } else {
+            if (view instanceof Region region) region.setMinWidth(0);
+            viewport.setFitToHeight(view instanceof BorderPane);
+            viewport.setContent(view);
         }
     }
 

@@ -1,64 +1,27 @@
 package com.controllers;
 
 import java.io.IOException;
-import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
-import javafx.event.ActionEvent;
-import javafx.scene.input.MouseEvent;
-
-
-
-import com.model.*;
 import com.hurricane.App;
+import com.model.UserSystem;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 
-/**
- * Handles navigation from the secondary screen.
- */
-public class LoginController {
-
-    /**
-     * Switches the application to the primary screen.
-     *
-     * @throws IOException if the screen cannot be loaded
-     */
-    @FXML 
-    private TextField txt_password;
-
-    @FXML 
-    private TextField txt_username;
-
-    @FXML 
-    void back(ActionEvent event) throws IOException {
-        App.setRoot("home");
-    }
-
-    @FXML 
-    void login(ActionEvent event) throws IOException {
-        String userName = txt_username.getText();
-        String password = txt_password.getText();
-        System.out.println("Username: " + userName + ", Password: " + password);
-    }
+/** Establishes the session used by volunteer navigation and request acceptance. */
+public class LoginController extends NavigationController {
+    @FXML private TextField emailField;
+    @FXML private PasswordField passwordField;
+    @FXML private Label loginError;
 
     @FXML
-    private void switchToHome() throws IOException {
-        App.setRoot("home");
-    }
-
-    @FXML
-    private void btnLoginClicked(MouseEvent event) throws IOException {
-        String userName = txt_username.getText();
-        String password = txt_password.getText();
-        UserSystem userSystem = UserSystem.getInstance();
-
-        if (userSystem.getUser(userName, password) != null) {
-            App.setRoot("home");
+    private void login() throws IOException {
+        if (UserSystem.getInstance().login(emailField.getText().trim(), passwordField.getText()) != null) {
+            App.setRoot("overview");
         } else {
-            // Show an error message or handle invalid credentials
-            System.out.println("Invalid username or password");
+            loginError.setText("Email, username, or password is incorrect.");
+            loginError.setVisible(true);
+            loginError.setManaged(true);
         }
-    }
-
-    @FXML private void back(MouseEvent event) throws IOException {
-        App.setRoot("home");
     }
 }

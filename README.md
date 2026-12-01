@@ -15,7 +15,28 @@ Use JDK 17 or newer. The included Maven wrapper downloads Maven on its first run
 ./mvnw javafx:run
 ```
 
-The JavaFX application opens the Primary screen. Its button opens the Secondary screen, whose button returns to Primary.
+The JavaFX application opens Overview. The sidebar switches between Overview, Relief Requests,
+Find Shelter, and Storm Updates. Use **Log in** on Overview with an existing account's email or
+username and password. Signed-in volunteers also see **Volunteer requests** in the sidebar.
+Other accounts and logged-out visitors cannot view that page's request data or accept requests through it.
+
+The volunteer page shows up to three open requests whose assistance types all match the volunteer's
+profile. Medical assistance matches CPR, AED, or NRP; transportation needs a vehicle; debris removal
+needs a chainsaw, saw, or axe; veterinary assistance needs the VETERINARY certification. Requests
+already accepted, assigned, completed, in progress, or submitted by the volunteer are excluded.
+Recommendations prioritize the same ZIP code, then the same city and state, then the same state;
+other states follow and unknown proximity comes last. Relevant capabilities break ties. These are
+address-area comparisons, not travel distances; ZIP-only records can only establish a same-ZIP match.
+If fewer than three suitable requests exist, the page shows the available matches or an empty state.
+
+Accepting a request rechecks its current availability and capabilities, records the volunteer's
+username, and saves its accepted and IN_PROGRESS state to `json/reliefRequests.json`. The save
+preserves other request fields and replaces the file atomically. Claims are serialized within the
+running application. The accepted request leaves the recommendations and the next match appears.
+The **Accepted by you** section lists all saved assignments for the signed-in volunteer, with
+in-progress work first and completed work retained. It updates after acceptance and when refreshed;
+another volunteer's assignments are never included.
+Run the focused tests with `./mvnw -Dtest=VolunteerRequestServiceTest test`.
 
 Run the existing model tests with `./mvnw test`. On Windows, use `mvnw.cmd` instead of `./mvnw`.
 
@@ -42,10 +63,13 @@ The larger Scene Builder layouts use `large-ui` to scale the same text styles. T
 screen-specific style variants. Change the palette at the top of CSS to update every page.
 `map.css` belongs to the WebView's HTML map and uses browser CSS.
 
-Login and signup use responsive grid columns at their normal font size; their forms center in
-the available space. Fixed Scene Builder canvases use `ScaledView` to fit the window width,
-with vertical scrolling for tall pages. Initial window bounds include the title bar and stay
-within the usable screen area. Navigation chooses the appropriate sizing for each view.
+`app-shell.fxml` and `AppShellController` own the sidebar and header for every application page,
+including login and signup. Navigation replaces only the body, updates the selected page and
+account details, and keeps the shared controls outside the scrolling content. Edit the shell to
+change navigation or header layout; body FXML files contain only their page-specific content.
+Login and signup forms center in the available space. Fixed Scene Builder canvases use `ScaledView`
+to fit the content width, with vertical scrolling for tall pages. Initial window bounds include
+the title bar and stay within the usable screen area.
 
 In VS Code, reload the Maven project after pulling this directory change. If old source folders still appear, run **Java: Clean Java Language Server Workspace** from the Command Palette. Select **Hurricane Relief App** to launch the GUI. This uses `Launcher` to start JavaFX with the IDE's dependency classpath. The terminal alternative is `./mvnw javafx:run`.
 
