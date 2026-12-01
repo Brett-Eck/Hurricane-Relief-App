@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
@@ -18,6 +19,7 @@
 <GridPane
     xmlns="http://javafx.com/javafx/21"
     xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.SignupController"
     stylesheets="@../styles.css"
     styleClass="app-page, large-ui"
     prefWidth="934"
@@ -34,11 +36,85 @@
     <children>
         <StackPane styleClass="bg-canvas" GridPane.columnIndex="0" GridPane.rowIndex="0">
             <children>
-                <Hyperlink
-                    fx:id="backHomeLink"
-                    text="← Back to Home"
-                    StackPane.alignment="TOP_LEFT"
-                    onAction="#showOverview">
+                <!-- Illustration: editable Scene Builder vector shapes -->
+                <Pane
+                    prefWidth="960.0" prefHeight="420.0"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0">
+                    <children>
+                        <!-- moon and rolling coastal hills -->
+                        <Circle styleClass="bg-sand" centerX="838.0" centerY="76.0" radius="53.0" />
+                        <SVGPath
+                            styleClass="bg-brand"
+                            content="M 0 200 C 105 130 170 143 272 228 C 376 310 453 280 555 178 C 675 50 770 38 960 125 L 960 420 L 0 420 Z" />
+                        <SVGPath
+                            styleClass="bg-teal"
+                            content="M 0 325 C 130 250 198 270 310 328 C 432 392 510 328 620 260 C 746 190 830 240 960 302 L 960 420 L 0 420 Z" />
+                        <!-- birds in the sky -->
+                        <SVGPath
+                            styleClass="icon, stroke-light"
+                            content="M 110 154 Q 128 137 146 154 Q 166 137 184 155" />
+                        <SVGPath
+                            styleClass="icon, stroke-light"
+                            content="M 272 110 Q 286 99 300 111 Q 316 99 330 112" />
+                        <!-- lighthouse: shadow, tower, lamp and striped paint -->
+                        <SVGPath styleClass="bg-brand" content="M 476 391 L 619 391 L 619 405 L 473 405 Z" />
+                        <SVGPath styleClass="bg-success" content="M 520 142 L 571 142 L 605 392 L 485 392 Z" />
+                        <SVGPath styleClass="bg-primary" content="M 515 214 L 581 241 L 589 298 L 506 263 Z" />
+                        <Rectangle styleClass="bg-brand" x="514.0" y="128.0" width="63.0" height="13.0" />
+                        <Rectangle styleClass="bg-sand" x="521.0" y="98.0" width="49.0" height="29.0" />
+                        <Rectangle styleClass="bg-brand" x="532.0" y="350.0" width="22.0" height="42.0" />
+                        <!-- little coastal home -->
+                        <SVGPath
+                            styleClass="bg-brand"
+                            content="M 733 314 L 762 285 L 790 312 L 784 321 L 762 302 L 743 321 Z" />
+                        <Rectangle styleClass="bg-canvas" x="743.0" y="313.0" width="41.0" height="43.0" />
+                        <SVGPath styleClass="icon, stroke-teal" content="M 595 417 Q 726 372 858 417" />
+                    </children>
+                </Pane>
+                <!-- logo placeholder; replace when the team's final logo is ready -->
+                <AnchorPane layoutX="45.0" layoutY="58.0" prefWidth="440.0" prefHeight="76.0">
+                    <children>
+                        <Rectangle
+                            styleClass="bg-primary"
+                            width="70.0" height="70.0"
+                            arcWidth="13.0" arcHeight="13.0" />
+                        <SVGPath
+                            styleClass="bg-primary"
+                            content="M 9 29 L 35 8 L 60 29 L 53 34 L 53 57 L 39 57 L 39 42 L 30 42 L 30 57 L 17 57 L 17 34 Z" />
+                        <Label styleClass="brand, inverse" text="Harbor Relief" layoutX="91.0" layoutY="2.0" />
+                        <Label
+                            styleClass="caption, inverse"
+                            text="HERE FOR EACH OTHER"
+                            layoutX="91.0" layoutY="48.0" />
+                    </children>
+                </AnchorPane>
+                <VBox
+                    layoutY="260.0"
+                    AnchorPane.leftAnchor="32.0"
+                    AnchorPane.rightAnchor="32.0"
+                    spacing="20.0">
+                    <children>
+                        <Label styleClass="eyebrow, inverse" text="A SAFE HARBOR. A HELPING HAND" />
+                        <Label
+                            styleClass="hero-title, inverse"
+                            text="Weathering the&#10;storm.&#10;Rebuilding together."
+                            maxWidth="650.0"
+                            wrapText="true" />
+                        <Label
+                            styleClass="inverse"
+                            text="A place to find support, offer a helping hand, and&#10;to help your community as a whole."
+                            maxWidth="580.0"
+                            wrapText="true" />
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+        <!-- RIGHT: signup form -->
+        <StackPane styleClass="bg-canvas" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <children>
+                <Hyperlink fx:id="backHomeLink" text="← Back to Home" onAction="#goHome" StackPane.alignment="TOP_LEFT">
                     <StackPane.margin>
                         <Insets top="24" left="22" />
                     </StackPane.margin>
@@ -68,7 +144,20 @@
                         </VBox>
                         <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
                             <VBox.margin>
-                                <Insets top="25.0" />
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <Label styleClass="field-label" text="Username" />
+                                <TextField
+                                    fx:id="usernameField"
+                                    styleClass="bg-white"
+                                    promptText="Choose a username"
+                                    prefHeight="48" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
+                            <VBox.margin>
+                                <Insets top="12.0" />
                             </VBox.margin>
                             <children>
                                 <Label styleClass="field-label" text="Email address" />
@@ -81,7 +170,33 @@
                         </VBox>
                         <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
                             <VBox.margin>
-                                <Insets top="25.0" />
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <Label styleClass="field-label" text="Birth date" />
+                                <DatePicker
+                                    fx:id="birthDatePicker"
+                                    promptText="Select your birth date"
+                                    prefHeight="48"
+                                    maxWidth="Infinity" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
+                            <VBox.margin>
+                                <Insets top="12.0" />
+                            </VBox.margin>
+                            <children>
+                                <Label styleClass="field-label" text="ZIP code" />
+                                <TextField
+                                    fx:id="zipCodeField"
+                                    styleClass="bg-white"
+                                    promptText="ZIP code"
+                                    prefHeight="48" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
+                            <VBox.margin>
+                                <Insets top="12.0" />
                             </VBox.margin>
                             <children>
                                 <Label styleClass="field-label" text="Password" />
@@ -92,6 +207,12 @@
                                     prefHeight="48" />
                             </children>
                         </VBox>
+                        <Label
+                            fx:id="signupMessage"
+                            styleClass="text-warning"
+                            wrapText="true"
+                            visible="false"
+                            managed="false" />
                         <HBox prefWidth="320.0" maxWidth="320.0" alignment="CENTER_LEFT" spacing="52.0">
                             <VBox.margin>
                                 <Insets bottom="28.0" top="28.0" />
@@ -105,8 +226,8 @@
                             fx:id="createAccountButton"
                             styleClass="inverse"
                             text="Create account →"
-                            prefWidth="320.0"
-                            prefHeight="49.0"
+                            onAction="#createAccount"
+                            prefWidth="320.0" prefHeight="49.0"
                             maxWidth="320.0" />
                         <HBox prefWidth="320.0" maxWidth="320.0" alignment="CENTER" spacing="4.0">
                             <VBox.margin>
@@ -114,7 +235,7 @@
                             </VBox.margin>
                             <children>
                                 <Label text="Already have an account?" />
-                                <Hyperlink fx:id="loginLink" text="Log in" onAction="#showLogin" />
+                                <Hyperlink fx:id="loginLink" text="Log in" onAction="#goToLogin" />
                             </children>
                         </HBox>
                         <Line styleClass="icon, stroke-light" startX="0.0" startY="0.0" endX="320.0" endY="0.0">

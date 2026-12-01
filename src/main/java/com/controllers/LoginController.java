@@ -6,22 +6,60 @@ import com.model.UserSystem;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import com.model.User;
+import com.model.UserSystem;
+import com.hurricane.App;
 
-/** Establishes the session used by volunteer navigation and request acceptance. */
-public class LoginController extends NavigationController {
-    @FXML private TextField emailField;
-    @FXML private PasswordField passwordField;
-    @FXML private Label loginError;
+public class LoginController {
+    @FXML
+    private TextField emailField;
+
+    @FXML
+    private PasswordField passwordField;
+
+    @FXML
+    private Label loginMessage;
 
     @FXML
     private void login() throws IOException {
-        if (UserSystem.getInstance().login(emailField.getText().trim(), passwordField.getText()) != null) {
-            App.setRoot("overview");
-        } else {
-            loginError.setText("Email, username, or password is incorrect.");
-            loginError.setVisible(true);
-            loginError.setManaged(true);
+        String email = emailField.getText().trim();
+        String password = passwordField.getText();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            showLoginMessage("Enter your email address and password.");
+            return;
         }
+
+        User user = UserSystem.getInstance().loginWithEmail(email, password);
+        if (user == null) {
+            showLoginMessage("Email or password is incorrect.");
+            return;
+        }
+
+        App.setRoot("overview");
+    }
+
+    @FXML
+    private void goHome() throws IOException {
+        App.setRoot("overview");
+    }
+
+    @FXML
+    private void goToSignup() throws IOException {
+        App.setRoot("signup");
+    }
+
+    @FXML
+    private void goToLogin() throws IOException {
+        App.setRoot("login");
+    }
+
+    private void showLoginMessage(String message) {
+        loginMessage.setText(message);
+        loginMessage.setManaged(true);
+        loginMessage.setVisible(true);
     }
 }

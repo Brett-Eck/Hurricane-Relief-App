@@ -57,6 +57,25 @@ public class DataWriter {
         }
     }
 
+    public boolean saveUser(User user) {
+        var path = DataConstants.resolveJsonFile("users.json").toPath();
+        try {
+            Files.createDirectories(path.getParent());
+            JSONArray jsonUsers = new JSONArray();
+            if (Files.exists(path) && Files.size(path) > 0) {
+                jsonUsers = (JSONArray) new JSONParser().parse(Files.readString(path));
+            }
+            jsonUsers.add(getUserJSON(user));
+            try (FileWriter file = new FileWriter(path.toFile())) {
+                file.write(jsonUsers.toJSONString());
+            }
+            return true;
+        } catch (IOException | ParseException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     /**
      * Saves shelter information to the shelters JSON file.
      *
@@ -196,6 +215,7 @@ public class DataWriter {
      */
     public static JSONObject getUserJSON(User user) {
         JSONObject jsonUser = new JSONObject();
+        jsonUser.put("type", user instanceof Volunteer ? "Volunteer" : "User");
         jsonUser.put("id", user.getId().toString());
         jsonUser.put("firstName", user.getFirstName());
         jsonUser.put("lastName", user.getLastName());
@@ -203,6 +223,24 @@ public class DataWriter {
         jsonUser.put("email", user.getEmail());
         jsonUser.put("password", user.getPassword());
         jsonUser.put("userName", user.getUsername());
+        Location location = user.getLocation();
+        if (location != null) {
+            JSONObject jsonLocation = new JSONObject();
+            jsonLocation.put("street", location.getStreet());
+            jsonLocation.put("city", location.getCity());
+            jsonLocation.put("state", location.getState());
+            jsonLocation.put("zipCode", location.getZipCode());
+            jsonUser.put("location", jsonLocation);
+        } else {
+            jsonUser.put("zipCode", 0);
+        }
+        if (user instanceof Volunteer volunteer) {
+            JSONArray vehicles = new JSONArray();
+            for (Vehicle vehicle : volunteer.getVehicles()) {
+                vehicles.add(vehicle.name());
+            }
+            jsonUser.put("vehicles", vehicles);
+        }
         return jsonUser;
     }
 }
