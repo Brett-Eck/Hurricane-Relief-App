@@ -142,3 +142,7 @@
     -fx-border-color: transparent transparent -app-line transparent;
     -fx-border-width: 0 0 1 0;
 }
+.clickable-card { -fx-cursor: hand; }
+.clickable-card:hover, .clickable-card:focused {
+    -fx-effect: dropshadow(gaussian, rgba(21,82,179,0.24), 9, 0, 0, 2);
+}

@@ -41,6 +41,7 @@ public class AppShellController extends NavigationController {
             case "map_view" -> "Shelter map";
             case "storm-updates" -> "Storm Updates";
             case "volunteer-requests" -> "Volunteer requests";
+            case "accepted-request-map" -> "Request route";
             case "login" -> "Log in";
             case "signup" -> "Create account";
             default -> "Harbor Relief";
@@ -48,6 +49,7 @@ public class AppShellController extends NavigationController {
         String selectedPage = switch (page) {
             case "create-request" -> "relief-request";
             case "map_view" -> "find-shelter";
+            case "accepted-request-map" -> "volunteer-requests";
             default -> page;
         };
         Map<Button, String> routes = Map.of(navOverview, "overview", navReliefRequests, "relief-request",

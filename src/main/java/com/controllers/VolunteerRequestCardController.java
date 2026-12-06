@@ -8,6 +8,8 @@ import com.model.VolunteerRequestService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.scene.input.KeyCode;
 
 /** Populates a reusable recommendation card while keeping layout in FXML. */
 public class VolunteerRequestCardController {
@@ -18,6 +20,8 @@ public class VolunteerRequestCardController {
     @FXML private Label matchLabel;
     @FXML private Label detailsLabel;
     @FXML private Button acceptButton;
+    @FXML private Button viewRouteButton;
+    @FXML private VBox requestCard;
 
     public void show(ReliefRequest request, Volunteer volunteer, int rank, Runnable accept) {
         showDetails(request);
@@ -30,7 +34,7 @@ public class VolunteerRequestCardController {
         });
     }
 
-    public void showAccepted(ReliefRequest request) {
+    public void showAccepted(ReliefRequest request, Runnable openRoute) {
         showDetails(request);
         String status = switch (request.getStatus()) {
             case IN_PROGRESS -> "In progress";
@@ -43,6 +47,29 @@ public class VolunteerRequestCardController {
         acceptButton.setManaged(false);
         acceptButton.setDisable(true);
         acceptButton.setOnAction(null);
+        viewRouteButton.setVisible(true);
+        viewRouteButton.setManaged(true);
+        viewRouteButton.setOnAction(event -> openRoute.run());
+        requestCard.getStyleClass().add("clickable-card");
+        requestCard.setFocusTraversable(true);
+        requestCard.setAccessibleText("Accepted request: " + request.getDescription() + ". Open map and route.");
+        requestCard.setOnMouseClicked(event -> {
+            if (event.getButton() == javafx.scene.input.MouseButton.PRIMARY) {
+                javafx.scene.Node target = event.getTarget() instanceof javafx.scene.Node node ? node : null;
+                while (target != null && target != requestCard) {
+                    if (target instanceof Button) return;
+                    target = target.getParent();
+                }
+                openRoute.run();
+                event.consume();
+            }
+        });
+        requestCard.setOnKeyPressed(event -> {
+            if (event.getTarget() == requestCard && (event.getCode() == KeyCode.ENTER || event.getCode() == KeyCode.SPACE)) {
+                openRoute.run();
+                event.consume();
+            }
+        });
     }
 
     private void showDetails(ReliefRequest request) {

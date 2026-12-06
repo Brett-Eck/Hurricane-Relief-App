@@ -73,6 +73,7 @@ public class VolunteerRequestServiceTest {
         for (User user : new User[] {null, regular}) {
             assertThrows(SecurityException.class, () -> service.recommend(user));
             assertThrows(SecurityException.class, () -> service.accepted(user));
+            assertThrows(SecurityException.class, () -> service.route(user, UUID.randomUUID()));
             assertThrows(SecurityException.class, () -> service.accept(user, UUID.randomUUID()));
         }
     }
@@ -187,6 +188,44 @@ public class VolunteerRequestServiceTest {
                 "missing@example.com", "password", null, null);
         assertThrows(SecurityException.class, () -> service.accepted(unnamed));
         assertThrows(SecurityException.class, () -> service.recommend(unnamed));
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    public void routeUsesCurrentVolunteerAsOriginAndSavedAssignedRequestAsDestination() throws Exception {
+        UUID id = add(1, 29201, "Columbia", "SC", "IN_PROGRESS", "MEDICAL");
+        ((JSONObject) entries.get(0)).put("assignedVolunteerUsername", "volunteer");
+        save();
+        VolunteerRequestRoute route = service.route(volunteer, id);
+        assertEquals("A St", route.startingAddress().getStreet());
+        assertEquals("29210", route.startingAddress().getZip());
+        assertEquals("B St", route.destinationAddress().getStreet());
+        assertEquals("29201", route.destinationAddress().getZip());
+        assertEquals(id, route.request().getId());
+        assertFalse(route.approximate());
+        assertThrows(SecurityException.class, () -> service.route(volunteer, UUID.randomUUID()));
+        ((JSONObject) entries.get(0)).put("assignedVolunteerUsername", "another-volunteer");
+        save();
+        assertThrows(SecurityException.class, () -> service.route(volunteer, id));
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    public void routeLabelsZipOnlyDataAsApproximateAndRejectsMissingLocations() throws Exception {
+        UUID id = add(1, 2901, "", "", "IN_PROGRESS", "MEDICAL");
+        JSONObject entry = (JSONObject) entries.get(0);
+        entry.put("assignedVolunteerUsername", "volunteer");
+        ((JSONObject) entry.get("location")).put("street", "");
+        save();
+        VolunteerRequestRoute route = service.route(volunteer, id);
+        assertTrue(route.approximate());
+        assertEquals("02901", route.destinationAddress().toString());
+        entry.put("location", null);
+        save();
+        assertThrows(IllegalStateException.class, () -> service.route(volunteer, id));
+        entry.put("location", new JSONObject());
+        save();
+        assertThrows(IllegalStateException.class, () -> service.route(volunteer, id));
     }
 
     @SuppressWarnings("unchecked")

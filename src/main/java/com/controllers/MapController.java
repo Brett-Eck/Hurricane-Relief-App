@@ -17,18 +17,29 @@ public class MapController {
     private WebView webView;
     @FXML
     private Label closestShelterLabel;
+    @FXML private Label mapTitle;
     private MapLocation[] locationsToShow;
     private ArrayList<Coordinates> routePointsToShow;
+    private String dataStatus = "Map ready";
+    private Task<DrivingRoute> routeTask;
+    private PauseTransition mapPause;
+    private long routeGeneration;
+    private boolean disposed;
+    private Coordinates mapCenter;
 
     @FXML
     private void initialize() {
         webView.getEngine().getLoadWorker().stateProperty().addListener(
                 (observable, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {
+                        if (disposed) return;
+                        if (mapPause != null) mapPause.stop();
                         PauseTransition pause =
                                 new PauseTransition(Duration.millis(250));
+                        mapPause = pause;
 
                         pause.setOnFinished(event -> {
+                            if (disposed) return;
                             boolean available = Boolean.TRUE.equals(webView.getEngine().executeScript(
                                     "typeof createMap === 'function' && typeof L !== 'undefined'"));
                             if (!available) {
@@ -36,9 +47,13 @@ public class MapController {
                                 return;
                             }
                             webView.getEngine().executeScript("createMap();");
+                            if (mapCenter != null) {
+                                webView.getEngine().executeScript("map.setView([" + mapCenter.getLatitude()
+                                        + "," + mapCenter.getLongitude() + "], 10);");
+                            }
                             showLocationsOnMap();
                             drawRouteOnMap();
-                            closestShelterLabel.setText("Map ready");
+                            closestShelterLabel.setText(dataStatus);
                         });
 
                         pause.play();
@@ -104,11 +119,39 @@ public class MapController {
     }
 
     private void loadMapPage() {
-        String mapPage = MapController.class
+        webView.getEngine().load(mapPageUrl());
+    }
+
+    protected String mapPageUrl() {
+        return MapController.class
                 .getResource("/com/hurricane/map.html")
                 .toExternalForm();
+    }
 
-        webView.getEngine().load(mapPage);
+    public void setMapTitle(String title) {
+        mapTitle.setText(title);
+    }
+
+    /** Displays pre-geocoded markers without making another set of API requests. */
+    public void showMapLocations(MapLocation[] locations, Coordinates center, String status) {
+        if (routeTask != null) routeTask.cancel();
+        routeGeneration++;
+        disposed = false;
+        mapCenter = center;
+        locationsToShow = locations;
+        routePointsToShow = null;
+        dataStatus = status;
+        closestShelterLabel.setText(status);
+        loadMapPage();
+    }
+
+    public void dispose() {
+        disposed = true;
+        routeGeneration++;
+        if (routeTask != null) routeTask.cancel();
+        if (mapPause != null) mapPause.stop();
+        webView.getEngine().getLoadWorker().cancel();
+        webView.getEngine().load(null);
     }
 
     private void showLocationsOnMap() {
@@ -125,7 +168,7 @@ public class MapController {
 
             double latitude = location.getCoordinates().getLatitude();
             double longitude = location.getCoordinates().getLongitude();
-            String address = location.getAddress().toString();
+            String address = location.getDisplayName();
 
             javascript.append("{")
                     .append("latitude: ")
@@ -156,15 +199,28 @@ public class MapController {
      * @param endingAddress The address the route ends on
      */
     public void showRouteOnMap(Address startingAddress, Address endingAddress) {
+        if (routeTask != null) routeTask.cancel();
+        long generation = ++routeGeneration;
+        disposed = false;
+        mapCenter = null;
+        locationsToShow = null;
+        routePointsToShow = null;
+        dataStatus = "Calculating driving route…";
+        closestShelterLabel.setText(dataStatus);
+        loadMapPage();
         Task<DrivingRoute> task = new Task<>() {
             @Override
             protected DrivingRoute call() throws Exception {
-                return MapTools.getInstance()
-                        .getDrivingRoute(startingAddress, endingAddress);
+                DrivingRoute route = lookupRoute(startingAddress, endingAddress);
+                if (route == null || route.getRoutePoints() == null || route.getRoutePoints().size() < 2) {
+                    throw new java.io.IOException("No driving route was returned.");
+                }
+                return route;
             }
         };
 
         task.setOnSucceeded(event -> {
+            if (disposed || generation != routeGeneration) return;
             DrivingRoute route = task.getValue();
 
             locationsToShow = new MapLocation[]{
@@ -173,17 +229,27 @@ public class MapController {
             };
 
             routePointsToShow = route.getRoutePoints();
+            dataStatus = "Driving route ready · Start: your saved location · Destination: victim location";
 
             loadMapPage();
         });
 
         task.setOnFailed(event -> {
-            closestShelterLabel.setText("Route lookup failed. Check MAP_API_KEY, your connection, and the addresses.");
+            if (disposed || generation != routeGeneration) return;
+            dataStatus = task.getException() instanceof IllegalStateException
+                    ? "Driving routes require MAP_API_KEY. Configure it and restart the app."
+                    : "Route lookup failed. Check your connection and the saved addresses, then retry.";
+            closestShelterLabel.setText(dataStatus);
         });
 
+        routeTask = task;
         Thread backgroundThread = new Thread(task);
         backgroundThread.setDaemon(true);
         backgroundThread.start();
+    }
+
+    protected DrivingRoute lookupRoute(Address start, Address destination) throws Exception {
+        return MapTools.getInstance().getDrivingRoute(start, destination);
     }
 
     private void drawRouteOnMap() {

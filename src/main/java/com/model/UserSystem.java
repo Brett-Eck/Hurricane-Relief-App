@@ -297,6 +297,10 @@ public class UserSystem {
         return new VolunteerRequestService().accepted(currentUser);
     }
 
+    public VolunteerRequestRoute getAcceptedVolunteerRoute(UUID requestId) throws java.io.IOException {
+        return new VolunteerRequestService().route(currentUser, requestId);
+    }
+
     public ReliefRequest acceptVolunteerRequest(UUID requestId) throws java.io.IOException {
         ReliefRequest accepted = new VolunteerRequestService().accept(currentUser, requestId);
         ReliefRequest cached = reliefRequestList.getActiveReliefRequestById(requestId.toString());

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.AcceptedRequestMapController" stylesheets="@../styles.css"
+            styleClass="app-page, large-ui" prefWidth="934" prefHeight="760">
+    <top>
+        <VBox styleClass="page-padding" spacing="10">
+            <children>
+                <Button fx:id="backToVolunteerRequests" text="← Back to volunteer requests" onAction="#showVolunteerRequests" styleClass="link-button" />
+                <Label text="Route to your accepted request" styleClass="page-title" wrapText="true" />
+                <Label fx:id="requestDescription" text="Select an accepted request to view its route." wrapText="true" />
+                <Label fx:id="originLabel" text="" wrapText="true" />
+                <Label fx:id="destinationLabel" text="" wrapText="true" />
+                <Label fx:id="routeNote" text="" styleClass="text-warning" wrapText="true" />
+                <Button fx:id="refreshRouteButton" text="Retry route" onAction="#refreshRoute" styleClass="secondary-button" disable="true" />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <BorderPane fx:id="routeContent" visible="false" managed="false">
+            <center><fx:include fx:id="routeMap" source="map_view.fxml" /></center>
+        </BorderPane>
+    </center>
+</BorderPane>

@@ -36,6 +36,22 @@ running application. The accepted request leaves the recommendations and the nex
 The **Accepted by you** section lists all saved assignments for the signed-in volunteer, with
 in-progress work first and completed work retained. It updates after acceptance and when refreshed;
 another volunteer's assignments are never included.
+Click an accepted card or **View map & route** to open its map, with the volunteer's saved location
+as the starting point and the request's victim location as the destination. The page includes a
+back button and a route retry action. Access is checked against the saved assignment when opening
+or retrying the route. Missing locations produce an explanatory message; ZIP-only locations are
+labeled as approximate area routes.
+
+Driving routes use the existing map service and require `MAP_API_KEY` in the environment before
+starting the application, for example `MAP_API_KEY=your_key ./mvnw javafx:run`. Map tiles also need
+an internet connection. Route lookups run in the background; leaving the page cancels pending work.
+
+Find Shelter embeds a nearby-shelter map. It starts from the signed-in user's ZIP code, or asks
+guests to enter one. **Show shelters** maps every saved shelter within the selected 25-, 50-, or
+100-mile radius (50 by default), using approximate straight-line distance from the ZIP-code area.
+Marker popups show shelter names and addresses. Failed shelter lookups are counted without hiding
+successful results. Geocoding also requires `MAP_API_KEY`; results are cached for searches on the
+current page, and leaving the page cancels pending lookups.
 Run the focused tests with `./mvnw -Dtest=VolunteerRequestServiceTest test`.
 
 Run the existing model tests with `./mvnw test`. On Windows, use `mvnw.cmd` instead of `./mvnw`.

@@ -51,6 +51,14 @@ public class VolunteerRequestService {
                 .toList();
     }
 
+    public VolunteerRequestRoute route(User user, UUID requestId) throws IOException {
+        Volunteer volunteer = requireVolunteer(user);
+        ReliefRequest request = accepted(user).stream()
+                .filter(candidate -> candidate.getId().equals(requestId)).findFirst()
+                .orElseThrow(() -> new SecurityException("You can only view routes for requests assigned to you."));
+        return VolunteerRequestRoute.from(volunteer, request);
+    }
+
     private static Volunteer requireVolunteer(User user) {
         if (!(user instanceof Volunteer volunteer)) {
             throw new SecurityException("Sign in with a volunteer account to view and accept requests.");

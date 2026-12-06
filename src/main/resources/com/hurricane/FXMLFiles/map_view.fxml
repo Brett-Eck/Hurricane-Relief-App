@@ -15,8 +15,8 @@
     <top>
         <VBox styleClass="section-padding" alignment="CENTER_LEFT" spacing="5.0">
             <children>
-                <Label styleClass="page-title" text="Hurricane Shelter Map" />
-                <Label fx:id="closestShelterLabel" text="Closest shelter: Loading..." />
+                <Label fx:id="mapTitle" styleClass="page-title" text="Hurricane Shelter Map" />
+                <Label wrapText="true" maxWidth="Infinity" fx:id="closestShelterLabel" text="Closest shelter: Loading..." />
             </children>
         </VBox>
     </top>

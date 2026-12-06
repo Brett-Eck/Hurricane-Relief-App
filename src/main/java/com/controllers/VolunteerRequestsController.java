@@ -48,7 +48,7 @@ public class VolunteerRequestsController extends NavigationController {
                         "/com/hurricane/FXMLFiles/volunteer-request-card.fxml"));
                 VBox card = loader.load();
                 VolunteerRequestCardController controller = loader.getController();
-                controller.showAccepted(request);
+                controller.showAccepted(request, () -> openRoute(request));
                 acceptedCards.getChildren().add(card);
             }
             if (accepted.isEmpty()) {
@@ -100,6 +100,16 @@ public class VolunteerRequestsController extends NavigationController {
         } catch (IOException e) {
             refreshRequests();
             showFeedback("Acceptance could not be saved. Refresh the list before trying again.");
+        }
+    }
+
+    private void openRoute(ReliefRequest request) {
+        try {
+            com.hurricane.App.showAcceptedRequestMap(request.getId());
+        } catch (IOException e) {
+            showFeedback("The request map could not be opened. Refresh and try again.");
+        } catch (SecurityException | IllegalStateException e) {
+            showFeedback(e.getMessage());
         }
     }
 }
