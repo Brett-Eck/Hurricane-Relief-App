@@ -439,7 +439,7 @@
         <ComboBox
             fx:id="stateComboBox"
             styleClass="bg-white"
-            promptText="SC"
+            promptText="Select state"
             layoutX="417"
             layoutY="768"
             prefWidth="314"
@@ -492,7 +492,7 @@
             maxHeight="27"
             focusTraversable="false" />
         <Rectangle styleClass="bg-line" x="91" y="867" width="640" height="1" />
-        <Label
+        <Label fx:id="submissionMessage"
             styleClass="caption, muted"
             text="Demo only · Your information is not sent."
             layoutX="91"
@@ -515,8 +515,9 @@
             mnemonicParsing="false" />
         <Button
             fx:id="submitRequestButton"
+            onAction="#submitRequest"
             styleClass="inverse"
-            text="Submit demo request   ➜"
+            text="Submit Request"
             layoutX="619"
             layoutY="882"
             prefWidth="112"

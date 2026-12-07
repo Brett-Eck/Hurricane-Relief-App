@@ -225,7 +225,15 @@ public class UserSystem {
      * @param request the relief request to submit
      */
     public void submitReliefRequest(ReliefRequest request) {
-        reliefRequestList.addReliefRequest(request);
+        try {
+            new DataWriter().saveReliefRequests(DataConstants.resolveJsonFile("reliefRequests.json").toPath(), java.util.List.of(request));
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException("The request could not be saved.", e);
+        }
+        // Update the running application only after the save succeeds.
+        if (reliefRequestList.getActiveReliefRequestById(request.getId().toString()) == null) {
+            reliefRequestList.addReliefRequest(request);
+        }
     }
 
     /**

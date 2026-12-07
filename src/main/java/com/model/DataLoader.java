@@ -178,6 +178,15 @@ public ArrayList<User> getUsers() {
                 UUID id = UUID.fromString((String)requestJSON.get("id"));
                 String username = (String)requestJSON.get("userName");
                 ArrayList<Victim> victims = new ArrayList<>();
+                JSONArray victimsJSON = (JSONArray) requestJSON.get("victims");
+                if (victimsJSON != null) {
+                    for (Object value : victimsJSON) {
+                        JSONObject person = (JSONObject) value;
+                        Number age = (Number) person.getOrDefault("age", 0L);
+                        victims.add(new Victim((String) person.get("firstName"),
+                                VictimStatus.valueOf((String) person.getOrDefault("victimStatus", "ALRIGHT")), age.intValue()));
+                    }
+                }
                 ArrayList<Hazard> hazards = new ArrayList<>();
                 JSONArray hazardsJSON = (JSONArray) requestJSON.get("hazards");
 
@@ -219,6 +228,10 @@ public ArrayList<User> getUsers() {
 
                 ReliefRequest request = new ReliefRequest(username, victims, hazards, photo, assistanceTypes,
                         status, description, phoneNumber, id, location);
+                request.setTitle((String) requestJSON.get("title"));
+                request.setPeopleCount(((Number) requestJSON.getOrDefault("peopleCount", 1L)).intValue());
+                request.setPetsCount(((Number) requestJSON.getOrDefault("petsCount", 0L)).intValue());
+                request.setSupportNeeds((String) requestJSON.getOrDefault("supportNeeds", ""));
                 request.setAccepted(Boolean.TRUE.equals(requestJSON.get("accepted")));
                 request.setAssignedVolunteerUsername((String) requestJSON.get("assignedVolunteerUsername"));
                 reliefRequests.add(request);

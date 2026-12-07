@@ -31,6 +31,20 @@ public class ReliefRequest {
         assignedVolunteerUsername = username;
     }
 
+    private String title;
+    private int peopleCount = 1;
+    private int petsCount;
+    private String supportNeeds = "";
+
+    public String getTitle() { return title == null || title.isBlank() ? description : title; }
+    public void setTitle(String title) { this.title = title; }
+    public int getPeopleCount() { return peopleCount; }
+    public void setPeopleCount(int peopleCount) { this.peopleCount = peopleCount; }
+    public int getPetsCount() { return petsCount; }
+    public void setPetsCount(int petsCount) { this.petsCount = petsCount; }
+    public String getSupportNeeds() { return supportNeeds; }
+    public void setSupportNeeds(String supportNeeds) { this.supportNeeds = supportNeeds; }
+
     /**
      * Creates a relief request with the provided information.
      *

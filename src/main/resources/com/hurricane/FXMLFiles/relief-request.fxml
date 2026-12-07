@@ -64,11 +64,11 @@
             text="All requests"
             layoutX="114"
             layoutY="129"
-            prefWidth="43"
+            prefWidth="70"
             prefHeight="21"
-            minWidth="43"
+            minWidth="70"
             minHeight="21"
-            maxWidth="43"
+            maxWidth="70"
             maxHeight="21"
             alignment="CENTER_LEFT"
             focusTraversable="false"
@@ -77,13 +77,13 @@
             fx:id="tabActive"
             styleClass="link-button"
             text="Active"
-            layoutX="165"
+            layoutX="194"
             layoutY="129"
-            prefWidth="30"
+            prefWidth="45"
             prefHeight="21"
-            minWidth="30"
+            minWidth="45"
             minHeight="21"
-            maxWidth="30"
+            maxWidth="45"
             maxHeight="21"
             alignment="CENTER_LEFT"
             focusTraversable="false"
@@ -92,13 +92,13 @@
             fx:id="tabCompleted"
             styleClass="link-button"
             text="Completed"
-            layoutX="203"
+            layoutX="249"
             layoutY="129"
-            prefWidth="54"
+            prefWidth="75"
             prefHeight="21"
-            minWidth="54"
+            minWidth="75"
             minHeight="21"
-            maxWidth="54"
+            maxWidth="75"
             maxHeight="21"
             alignment="CENTER_LEFT"
             focusTraversable="false"
@@ -119,14 +119,14 @@
             layoutY="180"
             prefWidth="520"
             prefHeight="16" />
-        <Label
+        <Label fx:id="request1Detail"
             styleClass="caption, muted"
             text="Debris removal · West Ashley"
             layoutX="145"
             layoutY="197"
             prefWidth="505"
             prefHeight="14" />
-        <Label
+        <Label fx:id="request1Reference"
             styleClass="caption, muted"
             text="Submitted Nov 9"
             layoutX="145"
@@ -134,7 +134,7 @@
             prefWidth="300"
             prefHeight="13" />
         <Rectangle styleClass="bg-info" x="805" y="183" width="54" height="14" arcWidth="14" arcHeight="14" />
-        <Label
+        <Label fx:id="request1Status"
             styleClass="caption, strong, badge, text-primary"
             text="In progress"
             layoutX="805"
@@ -171,14 +171,14 @@
             layoutY="276"
             prefWidth="520"
             prefHeight="16" />
-        <Label
+        <Label fx:id="request2Detail"
             styleClass="caption, muted"
             text="Essential supplies · James Island"
             layoutX="145"
             layoutY="293"
             prefWidth="505"
             prefHeight="14" />
-        <Label
+        <Label fx:id="request2Reference"
             styleClass="caption, muted"
             text="Submitted Nov 8"
             layoutX="145"
@@ -186,7 +186,7 @@
             prefWidth="300"
             prefHeight="13" />
         <Rectangle styleClass="bg-warning" x="811" y="279" width="48" height="14" arcWidth="14" arcHeight="14" />
-        <Label
+        <Label fx:id="request2Status"
             styleClass="caption, strong, badge, text-warning"
             text="Received"
             layoutX="811"
@@ -223,14 +223,14 @@
             layoutY="376"
             prefWidth="520"
             prefHeight="16" />
-        <Label
+        <Label fx:id="request3Detail"
             styleClass="caption, muted"
             text="Home repairs · West Ashley"
             layoutX="145"
             layoutY="393"
             prefWidth="505"
             prefHeight="14" />
-        <Label
+        <Label fx:id="request3Reference"
             styleClass="caption, muted"
             text="Submitted Nov 7"
             layoutX="145"
@@ -238,7 +238,7 @@
             prefWidth="300"
             prefHeight="13" />
         <Rectangle styleClass="bg-success" x="808" y="379" width="51" height="14" arcWidth="14" arcHeight="14" />
-        <Label
+        <Label fx:id="request3Status"
             styleClass="caption, strong, badge, text-success, text-teal"
             text="Completed"
             layoutX="808"

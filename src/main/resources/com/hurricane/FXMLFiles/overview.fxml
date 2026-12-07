@@ -42,13 +42,13 @@
             onAction="#showCreateRequest"
             styleClass="inverse"
             text="＋  Create request"
-            layoutX="780"
+            layoutX="750"
             layoutY="34"
-            prefWidth="82"
+            prefWidth="112"
             prefHeight="26"
-            minWidth="82"
+            minWidth="112"
             minHeight="26"
-            maxWidth="82"
+            maxWidth="112"
             maxHeight="26"
             focusTraversable="false"
             mnemonicParsing="false" />
@@ -281,7 +281,7 @@
             layoutY="287"
             prefWidth="260"
             prefHeight="17" />
-        <Label
+        <Label fx:id="requestTotal"
             styleClass="caption, muted"
             text="3 total"
             layoutX="562"
@@ -294,11 +294,11 @@
             text="All requests"
             layoutX="116"
             layoutY="310"
-            prefWidth="41"
+            prefWidth="70"
             prefHeight="23"
-            minWidth="41"
+            minWidth="70"
             minHeight="23"
-            maxWidth="41"
+            maxWidth="70"
             maxHeight="23"
             alignment="CENTER_LEFT"
             focusTraversable="false"
@@ -307,13 +307,13 @@
             fx:id="filterActiveRequests"
             styleClass="link-button"
             text="Active"
-            layoutX="161"
+            layoutX="196"
             layoutY="310"
-            prefWidth="28"
+            prefWidth="45"
             prefHeight="23"
-            minWidth="28"
+            minWidth="45"
             minHeight="23"
-            maxWidth="28"
+            maxWidth="45"
             maxHeight="23"
             focusTraversable="false"
             mnemonicParsing="false" />
@@ -321,13 +321,13 @@
             fx:id="filterCompletedRequests"
             styleClass="link-button"
             text="Completed"
-            layoutX="193"
+            layoutX="251"
             layoutY="310"
-            prefWidth="54"
+            prefWidth="75"
             prefHeight="23"
-            minWidth="54"
+            minWidth="75"
             minHeight="23"
-            maxWidth="54"
+            maxWidth="75"
             maxHeight="23"
             focusTraversable="false"
             mnemonicParsing="false" />
@@ -339,29 +339,29 @@
             content="M7 1 L13 9 L10 9 L14 14 L0 14 L4 9 L1 9 Z M7 13 L7 19"
             layoutX="123"
             layoutY="351" />
-        <Label
+        <Label fx:id="request1Title"
             styleClass="caption, strong"
             text="Fallen tree blocking driveway"
             layoutX="149"
             layoutY="347"
             prefWidth="303"
-            prefHeight="15" />
-        <Label
+            prefHeight="26"     wrapText="true" />
+        <Label fx:id="request1Detail"
             styleClass="caption, muted"
             text="Debris removal · West Ashley"
             layoutX="149"
-            layoutY="363"
+            layoutY="375"
             prefWidth="307"
             prefHeight="14" />
-        <Label
+        <Label fx:id="request1Reference"
             styleClass="caption, muted"
             text="HR-1024  ·  Submitted Nov 9"
             layoutX="149"
-            layoutY="377"
+            layoutY="389"
             prefWidth="265"
             prefHeight="12" />
         <Rectangle styleClass="bg-info" x="522" y="347" width="64" height="14" arcWidth="14" arcHeight="14" />
-        <Label
+        <Label fx:id="request1Status"
             styleClass="caption, strong, badge, text-primary"
             text="In progress"
             layoutX="522"
@@ -391,29 +391,29 @@
             content="M2 4 C5 1 7 6 10 4 M2 9 C5 6 7 11 10 9 M2 14 C5 11 7 16 10 14"
             layoutX="124"
             layoutY="417" />
-        <Label
+        <Label fx:id="request2Title"
             styleClass="caption, strong"
             text="Drinking water for our household"
             layoutX="149"
             layoutY="414"
             prefWidth="303"
-            prefHeight="15" />
-        <Label
+            prefHeight="26"     wrapText="true" />
+        <Label fx:id="request2Detail"
             styleClass="caption, muted"
             text="Essential supplies · James Island"
             layoutX="149"
-            layoutY="430"
+            layoutY="442"
             prefWidth="307"
             prefHeight="14" />
-        <Label
+        <Label fx:id="request2Reference"
             styleClass="caption, muted"
             text="HR-1031  ·  Submitted Nov 8"
             layoutX="149"
-            layoutY="444"
+            layoutY="456"
             prefWidth="265"
             prefHeight="12" />
         <Rectangle styleClass="bg-sand" x="535" y="414" width="51" height="14" arcWidth="14" arcHeight="14" />
-        <Label
+        <Label fx:id="request2Status"
             styleClass="caption, strong, badge, text-warning"
             text="Received"
             layoutX="535"
@@ -443,29 +443,29 @@
             content="M1 8 L10 1 L19 8 M4 7 L4 17 L16 17 L16 7 M9 17 L9 11 L12 11 L12 17"
             layoutX="120"
             layoutY="484" />
-        <Label
+        <Label fx:id="request3Title"
             styleClass="caption, strong"
             text="Help securing damaged windows"
             layoutX="149"
             layoutY="480"
             prefWidth="303"
-            prefHeight="15" />
-        <Label
+            prefHeight="26"     wrapText="true" />
+        <Label fx:id="request3Detail"
             styleClass="caption, muted"
             text="Home repairs · West Ashley"
             layoutX="149"
-            layoutY="496"
+            layoutY="508"
             prefWidth="307"
             prefHeight="14" />
-        <Label
+        <Label fx:id="request3Reference"
             styleClass="caption, muted"
             text="HR-1066  ·  Submitted Nov 7"
             layoutX="149"
-            layoutY="510"
+            layoutY="522"
             prefWidth="265"
             prefHeight="12" />
         <Rectangle styleClass="bg-success" x="535" y="480" width="51" height="14" arcWidth="14" arcHeight="14" />
-        <Label
+        <Label fx:id="request3Status"
             styleClass="caption, strong, badge, text-success, text-teal"
             text="Completed"
             layoutX="535"
@@ -488,26 +488,6 @@
             maxHeight="20"
             focusTraversable="false"
             mnemonicParsing="false" />
-        <Rectangle styleClass="bg-info" x="118" y="554" width="468" height="36" arcWidth="12" arcHeight="12" />
-        <SVGPath
-            styleClass="icon, stroke-primary"
-            content="M2 7 Q8 0 14 7 M8 7 L8 15 M4 16 Q8 12 12 16"
-            layoutX="127"
-            layoutY="565" />
-        <Label
-            styleClass="caption, muted"
-            text="Your neighbors are here to help."
-            layoutX="151"
-            layoutY="560"
-            prefWidth="310"
-            prefHeight="11" />
-        <Label
-            styleClass="heading"
-            text="Follow each request as it moves forward."
-            layoutX="151"
-            layoutY="571"
-            prefWidth="316"
-            prefHeight="11" />
         <Rectangle
             styleClass="bg-white, card"
             x="611"
@@ -528,17 +508,17 @@
             onAction="#showFindShelter"
             styleClass="link-button"
             text="View all →"
-            layoutX="825"
+            layoutX="791"
             layoutY="287"
-            prefWidth="27"
+            prefWidth="60"
             prefHeight="16"
-            minWidth="27"
+            minWidth="60"
             minHeight="16"
-            maxWidth="27"
+            maxWidth="60"
             maxHeight="16"
             focusTraversable="false"
             mnemonicParsing="false" />
-        <Label
+        <Label fx:id="shelter1Name"
             styleClass="heading"
             text="Charleston Community Center"
             layoutX="626"
@@ -546,7 +526,7 @@
             prefWidth="195"
             prefHeight="15" />
         <Rectangle styleClass="bg-success" x="826" y="323" width="20" height="12" arcWidth="12" arcHeight="12" />
-        <Label
+        <Label fx:id="shelter1Status"
             styleClass="caption, strong, badge, text-success, text-teal"
             text="Open"
             layoutX="826"
@@ -554,7 +534,7 @@
             prefWidth="20"
             prefHeight="12"
             alignment="CENTER" />
-        <Label
+        <Label fx:id="shelter1Location"
             styleClass="caption, muted"
             text="West Ashley · 1.8 miles away"
             layoutX="626"
@@ -563,14 +543,14 @@
             prefHeight="12" />
         <Rectangle styleClass="bg-line" x="626" y="355" width="220" height="3" arcWidth="4" arcHeight="4" />
         <Rectangle styleClass="bg-teal" x="626" y="355" width="162" height="3" arcWidth="4" arcHeight="4" />
-        <Label
+        <Label fx:id="shelter1Spaces"
             styleClass="caption, muted"
             text="43 spaces available"
             layoutX="626"
             layoutY="363"
             prefWidth="175"
             prefHeight="12" />
-        <Label
+        <Label fx:id="shelter1Capacity"
             styleClass="caption, muted"
             text="57 / 100"
             layoutX="800"
@@ -578,7 +558,7 @@
             prefWidth="47"
             prefHeight="12"
             alignment="CENTER_RIGHT" />
-        <Label
+        <Label fx:id="shelter1Features"
             styleClass="caption, muted"
             text="Pet friendly   Medical support"
             layoutX="626"
@@ -586,7 +566,7 @@
             prefWidth="200"
             prefHeight="12" />
         <Rectangle styleClass="bg-line" x="626" y="394" width="220" height="1" />
-        <Label
+        <Label fx:id="shelter2Name"
             styleClass="heading"
             text="James Island High School"
             layoutX="626"
@@ -594,7 +574,7 @@
             prefWidth="195"
             prefHeight="15" />
         <Rectangle styleClass="bg-success" x="826" y="401" width="20" height="12" arcWidth="12" arcHeight="12" />
-        <Label
+        <Label fx:id="shelter2Status"
             styleClass="caption, strong, badge, text-success, text-teal"
             text="Open"
             layoutX="826"
@@ -602,7 +582,7 @@
             prefWidth="20"
             prefHeight="12"
             alignment="CENTER" />
-        <Label
+        <Label fx:id="shelter2Location"
             styleClass="caption, muted"
             text="James Island · 3.2 miles away"
             layoutX="626"
@@ -611,14 +591,14 @@
             prefHeight="12" />
         <Rectangle styleClass="bg-line" x="626" y="433" width="220" height="3" arcWidth="4" arcHeight="4" />
         <Rectangle styleClass="bg-teal" x="626" y="433" width="99" height="3" arcWidth="4" arcHeight="4" />
-        <Label
+        <Label fx:id="shelter2Spaces"
             styleClass="caption, muted"
             text="36 spaces available"
             layoutX="626"
             layoutY="441"
             prefWidth="175"
             prefHeight="12" />
-        <Label
+        <Label fx:id="shelter2Capacity"
             styleClass="caption, muted"
             text="54 / 150"
             layoutX="800"
@@ -626,20 +606,14 @@
             prefWidth="47"
             prefHeight="12"
             alignment="CENTER_RIGHT" />
-        <Label
+        <Label fx:id="shelter2Features"
             styleClass="caption, muted"
             text="Accessible   Family friendly"
             layoutX="626"
             layoutY="453"
             prefWidth="200"
             prefHeight="12" />
-        <Rectangle styleClass="bg-info" x="611" y="487" width="250" height="72" arcWidth="20" arcHeight="20" />
-        <Circle styleClass="icon, stroke-primary" centerX="641" centerY="521" radius="9" />
-        <SVGPath
-            styleClass="icon, stroke-primary"
-            content="M4 8 A6 6 0 0 1 16 8 M5 12 Q10 18 15 12 M10 2 L10 5"
-            layoutX="635"
-            layoutY="511" />
+        <Rectangle styleClass="bg-info" x="611" y="487" width="250" height="100" arcWidth="20" arcHeight="20" />
         <Label
             styleClass="eyebrow, muted"
             text="STAY INFORMED"
@@ -659,21 +633,22 @@
             text="Weather updates and community resources."
             layoutX="662"
             layoutY="530"
-            prefWidth="190"
-            prefHeight="14" />
+            prefWidth="182"
+            prefHeight="24"
+            wrapText="true" />
         <Button
             fx:id="viewStormUpdatesButton"
             onAction="#showStormUpdates"
-            styleClass="nav-button"
+            styleClass="link-button"
             text="View storm updates →"
-            layoutX="660"
-            layoutY="541"
-            prefWidth="113"
-            prefHeight="16"
-            minWidth="113"
-            minHeight="16"
-            maxWidth="113"
-            maxHeight="16"
+            layoutX="662"
+            layoutY="558"
+            prefWidth="182"
+            prefHeight="20"
+            minWidth="182"
+            minHeight="20"
+            maxWidth="182"
+            maxHeight="20"
             alignment="CENTER_LEFT"
             focusTraversable="false"
             mnemonicParsing="false" />

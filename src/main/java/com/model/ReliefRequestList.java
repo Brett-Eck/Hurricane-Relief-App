@@ -138,7 +138,6 @@ public class ReliefRequestList {
      * @return true after saving the requests
      */
     public boolean saveReliefRequests() {
-        dataWriter.saveReliefRequests(reliefRequests);
-        return true;
+        return dataWriter.saveReliefRequests(reliefRequests);
     }
 }

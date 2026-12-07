@@ -41,7 +41,7 @@
                 </Hyperlink>
                 <VBox prefWidth="360" maxWidth="360" maxHeight="-Infinity" spacing="8" alignment="CENTER_LEFT">
                     <children>
-                        <Label styleClass="eyebrow, text-teal" text="YOUR COMMUNITY IS HERE" />
+                        <Label styleClass="eyebrow, text-teal" text="YOUR COMMUNITY IS HERE" wrapText="true" />
                         <Label styleClass="page-title" text="Welcome Back.">
                             <VBox.margin>
                                 <Insets top="20.0" />
@@ -54,7 +54,7 @@
                         </Label>
                         <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
                             <children>
-                                <Label styleClass="field-label" text="Email or username" />
+                                <Label styleClass="field-label" text="Email or username" wrapText="true" />
                                 <TextField
                                     fx:id="emailField"
                                     styleClass="bg-white"
@@ -67,7 +67,7 @@
                                 <Insets top="25.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="field-label" text="Password" />
+                                <Label styleClass="field-label" text="Password" wrapText="true" />
                                 <PasswordField
                                     fx:id="passwordField"
                                     onAction="#login"
@@ -103,7 +103,7 @@
                                 <Insets top="17.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="caption, muted" text="Don't have an account?" />
+                                <Label styleClass="caption, muted" text="Don't have an account?" wrapText="true" />
                                 <Hyperlink fx:id="signupLink" text="Sign up" onAction="#goToSignup" />
                             </children>
                         </HBox>

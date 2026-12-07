@@ -35,9 +35,9 @@
                 <HBox fx:id="appHeader" styleClass="app-header, bg-white" spacing="16" alignment="CENTER_LEFT" minHeight="76" prefHeight="76" maxHeight="76">
                     <padding><Insets right="24" left="24" /></padding>
                     <children>
-                        <Label fx:id="headerTitle" text="Overview" styleClass="heading" minWidth="170" />
-                        <Label fx:id="headerLocation" text="Community support" styleClass="caption, muted" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                        <Label fx:id="headerIdentity" text="Guest" styleClass="caption" minWidth="0" maxWidth="180" />
+                        <Label fx:id="headerTitle" text="Overview" styleClass="heading" minWidth="170"     wrapText="true" />
+                        <Label fx:id="headerLocation" text="Community support" styleClass="caption, muted" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS"     wrapText="true" />
+                        <Label fx:id="headerIdentity" text="Guest" styleClass="caption" minWidth="0" maxWidth="180"     wrapText="true" />
                         <Button fx:id="accountButton" text="Log in" onAction="#accountAction" styleClass="secondary-button" minWidth="80" />
                     </children>
                 </HBox>

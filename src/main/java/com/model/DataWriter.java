@@ -113,24 +113,53 @@ public class DataWriter {
      */
     public boolean saveReliefRequests(ArrayList<ReliefRequest> reliefRequests) {
         try {
-            var path = Paths.get("json/reliefRequests.json");
-            JSONArray jsonReliefRequests = new JSONArray();
-
-            if (Files.exists(path) && Files.size(path) > 0) {
-                jsonReliefRequests = (JSONArray) new JSONParser().parse(Files.readString(path));
-            }
-
-            for (ReliefRequest reliefRequest : reliefRequests) {
-                jsonReliefRequests.add(getReliefRequestJSON(reliefRequest));
-            }
-
-            try (FileWriter file = new FileWriter(path.toFile())) {
-                file.write(jsonReliefRequests.toJSONString());
-            }
+            saveReliefRequests(DataConstants.resolveJsonFile("reliefRequests.json").toPath(), reliefRequests);
             return true;
-        } catch (IOException | ParseException e) {
-            e.printStackTrace();
+        } catch (IOException e) {
             return false;
+        }
+    }
+
+    /** Saves by request ID, preserving other records and replacing the file atomically. */
+    @SuppressWarnings("unchecked")
+    public void saveReliefRequests(java.nio.file.Path file, java.util.List<ReliefRequest> requests) throws IOException {
+        synchronized (DataWriter.class) {
+            JSONObject root = new JSONObject();
+            JSONArray entries = new JSONArray();
+            if (Files.exists(file)) {
+                try {
+                    Object parsed = new JSONParser().parse(Files.readString(file));
+                    if (!(parsed instanceof JSONObject object) || !(object.get("reliefRequests") instanceof JSONArray array)) {
+                        throw new IOException("Invalid relief request file structure.");
+                    }
+                    root = object;
+                    entries = array;
+                    for (Object entry : entries) if (!(entry instanceof JSONObject)) throw new IOException("Invalid request record.");
+                } catch (ParseException e) {
+                    throw new IOException("Relief requests could not be read; the file was left unchanged.", e);
+                }
+            }
+            for (ReliefRequest request : requests) {
+                JSONObject saved = getReliefRequestJSON(request);
+                JSONObject existing = null;
+                for (Object entry : entries) {
+                    JSONObject candidate = (JSONObject) entry;
+                    if (request.getId().toString().equals(candidate.get("id"))) { existing = candidate; break; }
+                }
+                if (existing == null) entries.add(saved);
+                else existing.putAll(saved);
+            }
+            root.put("reliefRequests", entries);
+            java.nio.file.Path target = file.toAbsolutePath();
+            Files.createDirectories(target.getParent());
+            java.nio.file.Path temporary = Files.createTempFile(target.getParent(), ".relief-save-", ".json");
+            try {
+                Files.writeString(temporary, root.toJSONString());
+                Files.move(temporary, target, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } finally {
+                Files.deleteIfExists(temporary);
+            }
         }
     }
     /**
@@ -183,13 +212,40 @@ public class DataWriter {
      * @param reliefRequest the relief request to convert
      * @return the relief request as a JSON object
      */
-    public static JSONObject getReliefRequestJSON(ReliefRequest reliefRequest) {
-        JSONObject jsonReliefRequest = new JSONObject();
-        jsonReliefRequest.put("id", reliefRequest.getId().toString());
-        jsonReliefRequest.put("phoneNumber", reliefRequest.getPhoneNumber());
-        jsonReliefRequest.put("location", reliefRequest.getLocation().toString());
-        jsonReliefRequest.put("status", reliefRequest.getStatus().toString());
-        return jsonReliefRequest;
+    @SuppressWarnings("unchecked")
+    public static JSONObject getReliefRequestJSON(ReliefRequest request) {
+        JSONObject value = new JSONObject();
+        value.put("id", request.getId().toString());
+        value.put("userName", request.getUserName());
+        value.put("title", request.getTitle());
+        value.put("description", request.getDescription());
+        value.put("phoneNumber", request.getPhoneNumber());
+        value.put("status", request.getStatus().name());
+        value.put("accepted", request.isAccepted());
+        value.put("assignedVolunteerUsername", request.getAssignedVolunteerUsername());
+        value.put("photo", request.getPhoto());
+        value.put("peopleCount", request.getPeopleCount());
+        value.put("petsCount", request.getPetsCount());
+        value.put("supportNeeds", request.getSupportNeeds());
+        Location location = request.getLocation();
+        JSONObject place = null;
+        if (location != null) {
+            place = new JSONObject();
+            place.put("street", location.getStreet()); place.put("city", location.getCity());
+            place.put("state", location.getState()); place.put("zipCode", location.getZipCode());
+        }
+        value.put("location", place);
+        JSONArray hazards = new JSONArray(), assistance = new JSONArray(), victims = new JSONArray();
+        for (Hazard hazard : request.getHazards()) hazards.add(hazard.name());
+        for (AssistanceType type : request.getAssistanceTypes()) assistance.add(type.name());
+        for (Victim victim : request.getVictims()) {
+            JSONObject person = new JSONObject();
+            person.put("firstName", victim.getFirstName()); person.put("age", victim.getAge());
+            person.put("victimStatus", victim.getVictimStatus().name());
+            victims.add(person);
+        }
+        value.put("hazards", hazards); value.put("assistanceTypeNeeded", assistance); value.put("victims", victims);
+        return value;
     }
 
     /**

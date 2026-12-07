@@ -42,7 +42,7 @@
                 </Hyperlink>
                 <VBox prefWidth="360" maxWidth="360" maxHeight="-Infinity" spacing="8" alignment="CENTER_LEFT">
                     <children>
-                        <Label styleClass="eyebrow, text-teal" text="JOIN YOUR COMMUNITY HERE" />
+                        <Label styleClass="eyebrow, text-teal" text="JOIN YOUR COMMUNITY HERE" wrapText="true" />
                         <Label styleClass="page-title" text="Find your safe harbor.">
                             <VBox.margin>
                                 <Insets top="20.0" />
@@ -55,7 +55,7 @@
                         </Label>
                         <VBox prefWidth="320.0" maxWidth="320.0" spacing="8.0">
                             <children>
-                                <Label styleClass="field-label" text="Full name" />
+                                <Label styleClass="field-label" text="Full name" wrapText="true" />
                                 <TextField
                                     fx:id="fullNameField"
                                     styleClass="bg-white"
@@ -68,7 +68,7 @@
                                 <Insets top="12.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="field-label" text="Username" />
+                                <Label styleClass="field-label" text="Username" wrapText="true" />
                                 <TextField
                                     fx:id="usernameField"
                                     styleClass="bg-white"
@@ -81,7 +81,7 @@
                                 <Insets top="12.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="field-label" text="Email address" />
+                                <Label styleClass="field-label" text="Email address" wrapText="true" />
                                 <TextField
                                     fx:id="emailField"
                                     styleClass="bg-white"
@@ -94,7 +94,7 @@
                                 <Insets top="12.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="field-label" text="Birth date" />
+                                <Label styleClass="field-label" text="Birth date" wrapText="true" />
                                 <DatePicker
                                     fx:id="birthDatePicker"
                                     promptText="Select your birth date"
@@ -107,7 +107,7 @@
                                 <Insets top="12.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="field-label" text="ZIP code" />
+                                <Label styleClass="field-label" text="ZIP code" wrapText="true" />
                                 <TextField
                                     fx:id="zipCodeField"
                                     styleClass="bg-white"
@@ -120,7 +120,7 @@
                                 <Insets top="12.0" />
                             </VBox.margin>
                             <children>
-                                <Label styleClass="field-label" text="Password" />
+                                <Label styleClass="field-label" text="Password" wrapText="true" />
                                 <PasswordField
                                     fx:id="passwordField"
                                     styleClass="bg-white"
@@ -155,7 +155,7 @@
                                 <Insets top="17.0" />
                             </VBox.margin>
                             <children>
-                                <Label text="Already have an account?" />
+                                <Label text="Already have an account?" wrapText="true" />
                                 <Hyperlink fx:id="loginLink" text="Log in" onAction="#goToLogin" />
                             </children>
                         </HBox>
